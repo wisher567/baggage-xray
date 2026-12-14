@@ -1,0 +1,830 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(34, 211, 238, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 0%, rgba(245, 158, 11, 0.07), transparent 40%),
+    var(--bg-obsidian);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.console-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 20px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.console-shell-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Header Bar */
+.console-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-outer);
+  box-shadow: var(--shadow-panel);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-inner);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(245, 158, 11, 0.2));
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  display: grid;
+  place-items: center;
+  color: var(--xray-inorganic);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--xray-clear-soft);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.legend-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-organic {
+  background: var(--xray-organic);
+}
+.dot-inorganic {
+  background: var(--xray-inorganic);
+}
+.dot-metallic {
+  background: var(--xray-metallic);
+}
+.dot-contraband {
+  background: var(--xray-contraband);
+}
+
+/* Conveyor Stage & Tunnel Hood */
+.conveyor-panel {
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-outer);
+  padding: 16px;
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.conveyor-top-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1.85fr;
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .conveyor-top-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dropzone-box {
+  position: relative;
+  border: 2px dashed rgba(34, 211, 238, 0.42);
+  border-radius: var(--radius-inner);
+  background: var(--bg-panel);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  transition-property: border-color, background-color, transform;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.dropzone-box.is-dragging {
+  border-color: var(--xray-organic);
+  background: rgba(245, 158, 11, 0.1);
+  transform: scale(0.995);
+}
+
+.dropzone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dropzone-label {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.dropzone-hint {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-success {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-inner);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition-property: transform, background-color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.btn-primary {
+  background: #0e7490;
+  color: #ffffff;
+  border-color: #22d3ee;
+}
+
+.btn-primary:hover {
+  background: #155e75;
+}
+
+.btn-secondary {
+  background: var(--bg-panel-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: #1e2d45;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #f87171;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-success {
+  background: #047857;
+  color: #ffffff;
+  border-color: #34d399;
+}
+
+.btn-success:hover {
+  background: #065f46;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active,
+.btn-success:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+[role='tab']:focus-visible,
+.svg-compartment:focus-visible,
+.hex-window:focus-visible,
+.dropzone-box:has(#xray-file-input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Demo Baggage Tag Rack */
+.baggage-rack {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rack-heading {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+}
+
+.rack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.suitcase-tag-btn {
+  min-height: 54px;
+  padding: 8px 11px;
+  text-align: left;
+  border-radius: 8px;
+  background: var(--bg-panel-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition-property: transform, border-color, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.suitcase-tag-btn:hover {
+  border-color: var(--xray-inorganic);
+  background: #1d2b42;
+}
+
+.suitcase-tag-btn[aria-pressed='true'] {
+  border-color: var(--xray-organic);
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.tag-flight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--xray-inorganic);
+}
+
+.tag-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.tag-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Animated Rubber Conveyor Belt & Lead Curtain Tunnel */
+.belt-track {
+  position: relative;
+  height: 76px;
+  border-radius: var(--radius-inner);
+  background: #06090f;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+
+.belt-treads {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 0px,
+    rgba(148, 163, 184, 0.08) 12px,
+    transparent 12px,
+    transparent 28px
+  );
+}
+
+@keyframes beltRoll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(28px);
+  }
+}
+
+.belt-track.is-moving .belt-treads {
+  animation: beltRoll 0.45s linear infinite;
+}
+
+.xray-tunnel-hood {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  padding: 8px 22px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hood-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.hood-led.led-scanning {
+  background: var(--xray-inorganic);
+  box-shadow: 0 0 10px var(--xray-inorganic);
+}
+
+.hood-led.led-alert {
+  background: var(--xray-contraband);
+  box-shadow: 0 0 12px var(--xray-contraband);
+}
+
+.hood-led.led-clear {
+  background: var(--xray-clear);
+  box-shadow: 0 0 10px var(--xray-clear);
+}
+
+/* Error Banner */
+.error-alert {
+  padding: 14px 16px;
+  border-radius: var(--radius-inner);
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Threat Banner & Confiscation Action Bar */
+.threat-banner {
+  padding: 14px 18px;
+  border-radius: var(--radius-outer);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-chassis);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.threat-banner.level-clear {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), var(--bg-chassis));
+}
+
+.threat-banner.level-advisory {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), var(--bg-chassis));
+}
+
+.threat-banner.level-contraband,
+.threat-banner.level-hostile {
+  border-color: rgba(239, 68, 68, 0.65);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.18), var(--bg-chassis));
+}
+
+.threat-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.threat-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.threat-headline {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.threat-meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Dual-Energy CRT Radiograph Viewport */
+.xray-crt-card {
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-outer);
+  padding: 16px;
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mode-tablist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--bg-panel);
+  padding: 4px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-tab {
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.mode-tab[aria-selected='true'] {
+  background: var(--bg-panel-elevated);
+  color: var(--xray-inorganic);
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+}
+
+.crt-screen {
+  background: var(--bg-crt);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: var(--radius-inner);
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.xray-svg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+}
+
+.svg-compartment {
+  cursor: pointer;
+  transition-property: opacity;
+  transition-duration: 140ms;
+}
+
+.svg-compartment:hover {
+  opacity: 0.92;
+}
+
+/* Split Forensic Findings & Windowed Hex Evidence Workspace */
+.forensic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .forensic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.forensic-card {
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-outer);
+  padding: 16px;
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.findings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.finding-item-btn {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: var(--radius-inner);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition-property: border-color, background-color, transform;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.finding-item-btn:hover {
+  background: var(--bg-panel-elevated);
+  border-color: var(--border-strong);
+}
+
+.finding-item-btn.is-active {
+  border-color: var(--xray-inorganic);
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.finding-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.severity-chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sev-critical {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.sev-warning {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.sev-info {
+  background: rgba(34, 211, 238, 0.18);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+}
+
+.finding-offset {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.finding-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.finding-detail {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+/* Windowed Hex + ASCII Dump */
+.hex-window {
+  background: var(--bg-crt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  overflow-x: auto;
+  max-height: 410px;
+  overflow-y: auto;
+}
+
+.hex-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hex-table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 3px 6px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hex-table td {
+  padding: 2px 6px;
+  white-space: pre;
+}
+
+.hex-addr {
+  color: #67e8f9;
+}
+
+.hex-bytes-cell {
+  color: var(--text-secondary);
+}
+
+.hex-ascii-cell {
+  color: #fcd34d;
+}
+
+.hex-byte-hit {
+  background: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+  border-radius: 3px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Confiscation Receipt Card */
+.receipt-card {
+  background: var(--bg-panel);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: var(--radius-inner);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.receipt-items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .belt-track.is-moving .belt-treads {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-success,
+  .dropzone-box,
+  .suitcase-tag-btn,
+  .finding-item-btn,
+  .mode-tab,
+  .svg-compartment {
+    transition-duration: 0ms;
+  }
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-danger:active,
+  .btn-success:active,
+  .dropzone-box.is-dragging {
+    transform: none;
+  }
+}

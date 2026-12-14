@@ -1,0 +1,36 @@
+:root {
+  --bg-obsidian: #070b11;
+  --bg-chassis: #0d1420;
+  --bg-panel: #111a29;
+  --bg-panel-elevated: #172336;
+  --bg-crt: #05080d;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --focus-ring: #38bdf8;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Smiths/Rapiscan Dual-Energy Pseudocolor Palette */
+  --xray-organic: #f59e0b;
+  --xray-organic-soft: rgba(245, 158, 11, 0.2);
+  --xray-inorganic: #22d3ee;
+  --xray-inorganic-soft: rgba(34, 211, 238, 0.18);
+  --xray-metallic: #3b82f6;
+  --xray-metallic-soft: rgba(59, 130, 246, 0.22);
+  --xray-contraband: #ef4444;
+  --xray-contraband-soft: rgba(239, 68, 68, 0.22);
+  --xray-clear: #10b981;
+  --xray-clear-soft: rgba(16, 185, 129, 0.18);
+
+  /* Concentric radii: outer = inner + padding */
+  --radius-outer: 16px;
+  --radius-inner: 10px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+}
